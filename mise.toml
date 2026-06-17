@@ -1,0 +1,22 @@
+[env]
+MISE_USE_VERSIONS_HOST = "0"
+
+[tools]
+lua = "5.4"
+
+[tasks.test]
+description = "Run all tests"
+depends = ["test:unit", "test:integration"]
+
+[tasks."test:unit"]
+description = "Run Lua unit tests"
+run = "lua tests/run.lua"
+
+[tasks."test:integration"]
+description = "Run mise backend integration tests"
+env = {
+  DOTFILESX_FIXTURE_REPO = "take-takashi/mise-backend-dotfilesx-fixture",
+  DOTFILESX_FIXTURE_VERSION = "v1.0.0",
+}
+run = "bash tests/integration/run.sh"
+
